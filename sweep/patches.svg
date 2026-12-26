@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+<title id="title">Donor answer preference at each noise level</title>
+<desc id="desc">For lookup and addition, lines show mean differences between patching the assigned and opposite halves. Dots show individual training seeds.</desc>
+<rect width="900" height="420" rx="12" fill="#fbfaf7"/>
+<text x="30" y="35" fill="#243345" font-size="23" font-family="Arial,sans-serif" font-weight="600" text-anchor="start">Which half determines the answer when the prompts disagree?</text>
+<text x="30" y="62" fill="#243345" font-size="16" font-family="Arial,sans-serif" font-weight="400" text-anchor="start">Donor answer rate after a full swap, quieter half minus noisier half (percentage points)</text>
+<text x="80" y="100" fill="#243345" font-size="17" font-family="Arial,sans-serif" font-weight="600" text-anchor="start">Lookup</text>
+<path d="M80 116.0 L406 116.0" stroke="#dededa" stroke-width="1"/>
+<text x="70" y="121.0" fill="#243345" font-size="13" font-family="Arial,sans-serif" font-weight="400" text-anchor="end">100</text>
+<path d="M80 190.0 L406 190.0" stroke="#dededa" stroke-width="1"/>
+<text x="70" y="195.0" fill="#243345" font-size="13" font-family="Arial,sans-serif" font-weight="400" text-anchor="end">50</text>
+<path d="M80 264.0 L406 264.0" stroke="#69717b" stroke-width="1"/>
+<text x="70" y="269.0" fill="#243345" font-size="13" font-family="Arial,sans-serif" font-weight="400" text-anchor="end">0</text>
+<path d="M80 338.0 L406 338.0" stroke="#dededa" stroke-width="1"/>
+<text x="70" y="343.0" fill="#243345" font-size="13" font-family="Arial,sans-serif" font-weight="400" text-anchor="end">-50</text>
+<circle cx="112" cy="249.59955251216888" r="3.5" fill="#087065" opacity=".75"/>
+<circle cx="118" cy="248.71557331085205" r="3.5" fill="#087065" opacity=".75"/>
+<circle cx="124" cy="247.6386086344719" r="3.5" fill="#087065" opacity=".75"/>
+<text x="118" y="367" fill="#243345" font-size="14" font-family="Arial,sans-serif" font-weight="400" text-anchor="middle">0.4</text>
+<path d="M118 248.65124481916428 L243 200.32395066817602" stroke="#087065" stroke-width="2.5"/>
+<circle cx="237" cy="199.32283461093903" r="3.5" fill="#087065" opacity=".75"/>
+<circle cx="243" cy="199.85552674531937" r="3.5" fill="#087065" opacity=".75"/>
+<circle cx="249" cy="201.79349064826965" r="3.5" fill="#087065" opacity=".75"/>
+<text x="243" y="367" fill="#243345" font-size="14" font-family="Arial,sans-serif" font-weight="400" text-anchor="middle">0.8</text>
+<path d="M243 200.32395066817602 L368 275.17957907915115" stroke="#087065" stroke-width="2.5"/>
+<circle cx="362" cy="257.5073102712631" r="3.5" fill="#087065" opacity=".75"/>
+<circle cx="368" cy="263.99999779462814" r="3.5" fill="#087065" opacity=".75"/>
+<circle cx="374" cy="304.0314291715622" r="3.5" fill="#087065" opacity=".75"/>
+<text x="368" y="367" fill="#243345" font-size="14" font-family="Arial,sans-serif" font-weight="400" text-anchor="middle">1.6</text>
+<circle cx="112" cy="248.26771521568298" r="3.5" fill="#a4411a" opacity=".75"/>
+<circle cx="118" cy="250.05191838741302" r="3.5" fill="#a4411a" opacity=".75"/>
+<circle cx="124" cy="249.4657669365406" r="3.5" fill="#a4411a" opacity=".75"/>
+<path d="M118 249.26180017987886 L243 204.43026742339134" stroke="#a4411a" stroke-width="2.5"/>
+<circle cx="237" cy="204.7334068119526" r="3.5" fill="#a4411a" opacity=".75"/>
+<circle cx="243" cy="202.52821469306946" r="3.5" fill="#a4411a" opacity=".75"/>
+<circle cx="249" cy="206.02918076515198" r="3.5" fill="#a4411a" opacity=".75"/>
+<path d="M243 204.43026742339134 L368 276.4013425906499" stroke="#a4411a" stroke-width="2.5"/>
+<circle cx="362" cy="257.5905542373657" r="3.5" fill="#a4411a" opacity=".75"/>
+<circle cx="368" cy="265.92099356651306" r="3.5" fill="#a4411a" opacity=".75"/>
+<circle cx="374" cy="305.692479968071" r="3.5" fill="#a4411a" opacity=".75"/>
+<text x="515" y="100" fill="#243345" font-size="17" font-family="Arial,sans-serif" font-weight="600" text-anchor="start">Held-out addition</text>
+<path d="M515 116.0 L841 116.0" stroke="#dededa" stroke-width="1"/>
+<text x="505" y="121.0" fill="#243345" font-size="13" font-family="Arial,sans-serif" font-weight="400" text-anchor="end">100</text>
+<path d="M515 190.0 L841 190.0" stroke="#dededa" stroke-width="1"/>
+<text x="505" y="195.0" fill="#243345" font-size="13" font-family="Arial,sans-serif" font-weight="400" text-anchor="end">50</text>
+<path d="M515 264.0 L841 264.0" stroke="#69717b" stroke-width="1"/>
+<text x="505" y="269.0" fill="#243345" font-size="13" font-family="Arial,sans-serif" font-weight="400" text-anchor="end">0</text>
+<path d="M515 338.0 L841 338.0" stroke="#dededa" stroke-width="1"/>
+<text x="505" y="343.0" fill="#243345" font-size="13" font-family="Arial,sans-serif" font-weight="400" text-anchor="end">-50</text>
+<circle cx="547" cy="262.9030811190605" r="3.5" fill="#087065" opacity=".75"/>
+<circle cx="553" cy="263.49545282125473" r="3.5" fill="#087065" opacity=".75"/>
+<circle cx="559" cy="260.8825480937958" r="3.5" fill="#087065" opacity=".75"/>
+<text x="553" y="367" fill="#243345" font-size="14" font-family="Arial,sans-serif" font-weight="400" text-anchor="middle">0.4</text>
+<path d="M553 262.4270273447037 L678 268.8057022889455" stroke="#087065" stroke-width="2.5"/>
+<circle cx="672" cy="265.4604192972183" r="3.5" fill="#087065" opacity=".75"/>
+<circle cx="678" cy="278.3927595615387" r="3.5" fill="#087065" opacity=".75"/>
+<circle cx="684" cy="262.56392800807953" r="3.5" fill="#087065" opacity=".75"/>
+<text x="678" y="367" fill="#243345" font-size="14" font-family="Arial,sans-serif" font-weight="400" text-anchor="middle">0.8</text>
+<path d="M678 268.8057022889455 L803 225.37808848917484" stroke="#087065" stroke-width="2.5"/>
+<circle cx="797" cy="246.55530792474747" r="3.5" fill="#087065" opacity=".75"/>
+<circle cx="803" cy="229.47134631872177" r="3.5" fill="#087065" opacity=".75"/>
+<circle cx="809" cy="200.1076112240553" r="3.5" fill="#087065" opacity=".75"/>
+<text x="803" y="367" fill="#243345" font-size="14" font-family="Arial,sans-serif" font-weight="400" text-anchor="middle">1.6</text>
+<circle cx="547" cy="263.4093498662114" r="3.5" fill="#a4411a" opacity=".75"/>
+<circle cx="553" cy="265.01024225354195" r="3.5" fill="#a4411a" opacity=".75"/>
+<circle cx="559" cy="263.49334393441677" r="3.5" fill="#a4411a" opacity=".75"/>
+<path d="M553 263.9709786847234 L678 267.1744644443194" stroke="#a4411a" stroke-width="2.5"/>
+<circle cx="672" cy="265.3542973548174" r="3.5" fill="#a4411a" opacity=".75"/>
+<circle cx="678" cy="270.3106495141983" r="3.5" fill="#a4411a" opacity=".75"/>
+<circle cx="684" cy="265.8584464639425" r="3.5" fill="#a4411a" opacity=".75"/>
+<path d="M678 267.1744644443194 L803 226.93614272276562" stroke="#a4411a" stroke-width="2.5"/>
+<circle cx="797" cy="249.00348901748657" r="3.5" fill="#a4411a" opacity=".75"/>
+<circle cx="803" cy="231.52555537223816" r="3.5" fill="#a4411a" opacity=".75"/>
+<circle cx="809" cy="200.27938377857208" r="3.5" fill="#a4411a" opacity=".75"/>
+<text x="30" y="399" fill="#243345" font-size="13" font-family="Arial,sans-serif" font-weight="400" text-anchor="start">Noise multiplier on horizontal axis. Dots show three seeds. Lines show means.</text>
+<path d="M570 395 L592 395" stroke="#087065" stroke-width="3"/>
+<text x="599" y="399" fill="#243345" font-size="13" font-family="Arial,sans-serif" font-weight="400" text-anchor="start">All positions</text>
+<path d="M725 395 L747 395" stroke="#a4411a" stroke-width="3"/>
+<text x="754" y="399" fill="#243345" font-size="13" font-family="Arial,sans-serif" font-weight="400" text-anchor="start">Last position</text>
+</svg>
