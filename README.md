@@ -122,7 +122,7 @@ Not shown:
 ## Next steps
 
 1. Find selective necessity: a narrower subspace for a single domain, noise schedules that leave clean accuracy intact, or penalties on what the off half encodes rather than how sensitive it is.
-2. SmolLM2-135M continued pretraining on synthetic biographies and arithmetic ([script](smollm.py)). The first attempts showed that this setup needs fp32 training, a learning rate near 5e-5, and ordinary text replayed in each batch. Without those, training diverged or the model collapsed. Results are not in yet.
+2. SmolLM2-135M continued pretraining on synthetic biographies and arithmetic ([script](smollm.py), [records](smollm/)). A first attempt with 13 arms was negative, and we stopped it before the last arm. With noise of 0.3–0.8 of each coordinate's spread at layer 15, held-out addition fell from 98% (no noise) to 16–42%, and neither domain followed its assigned half. Half B won the arithmetic swaps whichever half was assigned (paired effects −6.5 to −20.1 points). In the base model, half B already carried about 30 times half A's curvature on knowledge prompts, likely from the model's few very large outlier coordinates. The next attempt should split the hidden state in a random rotated basis and use much weaker noise. That attempt also needs fp32 training, a learning rate near 5e-5, and ordinary text replayed in each batch; without those, training diverged or the model collapsed.
 3. Compare against post-hoc localization, such as curvature-based fact removal, on noise-trained and normally trained models.
 
 ## Why noise, and why curvature?
