@@ -77,28 +77,53 @@ Each cell gives knowledge / computation influence advantage in percentage points
 
 **Sensitivity and necessity.** At the prespecified pair, computation's Fisher share moved about 50 points toward its assigned half. Knowledge's moved -0.7 points. Removing the assigned half changed accuracy by at most 0.07 points in either domain. Full tables: [grid](factorial/README.md), [contrasts](factorial/contrasts.md), [seed intervals](factorial/uncertainty.md).
 
+## Experiment 4: confirmation, controls, curvature and necessity
+
+We trained 101 more models ([script](stage2.py), [tables](stage2/README.md)). Each passing cell from Experiment 3 got five new seeds (7–11). We also added a no-noise baseline, a random orthogonal basis in place of coordinate halves, ablations of a same-size random set of coordinates, and four attempts to make the assigned half necessary. For curvature we measured the activation-loss Hessian directly. In each half we estimated the trace with Hessian-vector products (Hutchinson probes), weighting the probes the same way the training noise is weighted.
+
+**All three cells replicated.** Both domains favoured their assigned halves in all five new seeds, in both assignments:
+
+| Noise (knowledge / computation) | Knowledge swap | Computation swap | Knowledge Hessian share | Computation Hessian share |
+|---|---:|---:|---:|---:|
+| 0.8 / 1.2 | +25.1 [+22.0, +28.2] | +40.4 [+19.3, +61.5] | +2.4 [+1.0, +3.8] | +2.2 [-1.2, +5.5] |
+| 0.8 / 1.6 | +14.4 [+13.8, +15.0] | +91.7 [+87.4, +96.0] | +1.4 [+1.1, +1.8] | +11.4 [+6.5, +16.2] |
+| 1.2 / 1.6 | +34.8 [+26.0, +43.6] | +80.2 [+68.4, +92.0] | +2.3 [-20.0, +24.7] | +10.6 [+6.7, +14.5] |
+
+Brackets are 95% intervals over the five seeds, in percentage points. A positive Hessian share means the domain's own half carries more curvature than the half that was noised on its prompts. That is the direction the second-order argument predicts: noise flattens the loss along the noisy half. Uniform controls stayed within a few points of zero on every measure.
+
+**Curvature was induced, by domain, mostly for computation.** Computation's Hessian share moved 10–11 points toward its half at both 1.6 settings, and both intervals exclude zero. Knowledge moved only 1.4–2.4 points, though two of its three intervals also exclude zero. The quadratic picture holds at small noise: across 678 run, task and subspace cases, the measured loss increase from noise at 0.05 of the token RMS matched the Hessian prediction with r = 0.931 and slope 1.03.
+
+**A random rotation works too.** With A and B defined as halves of a random orthogonal basis, all five seeds still passed at 1.2 / 1.6 (+19.0 and +45.2). So the effect doesn't depend on the coordinate axes.
+
+**Necessity is still missing.** Removing the assigned half cost at most 0.8 points in the confirmation runs. The four attempts went as follows:
+
+- *Training three times longer.* This made knowledge fragile. In some seeds, removing a half dropped lookup accuracy below 20%, and the knowledge swap rose to +62.5. But removing a random set of coordinates of the same size hurt about as much, so the dependence was not selective.
+- *Noise after blocks 1, 2 and 3.* Clean accuracy collapsed to 13% for knowledge and 5% for computation.
+- *Narrow 64-dimension halves inside a noisy shared stream.* Accuracy held, but the swap effect vanished.
+- *Stronger noise (1.8 / 2.4).* Computation took over and knowledge lost its half (-67.9).
+
 ## What this does and does not show
 
 Shown, in a 20M-parameter synthetic decoder:
 
 - Assigning domains to subspaces through noise changes which subspace each domain relies on under conflict, and reversing the assignment reverses it.
 - Knowledge and computation need different noise strengths to specialize. Computation needs more.
-- The effect is not generic damage or a side bias: clean accuracy is unchanged and the equal-energy uniform control shows no assigned effect.
+- Three settings replicated on five new seeds, and the effect survives a random choice of basis.
+- Noise changes the Hessian by domain: each domain's own half keeps more curvature, strongly for computation and weakly for knowledge. A second-order estimate predicts the measured effect of small noise.
+- The effect is not generic damage or a side bias: clean accuracy is unchanged and the equal-energy uniform controls show no assigned effect.
 
 Not shown:
 
 - That the assigned subspace is necessary. Each domain can still be served by the other half.
 - That knowledge is stored in the weights associated with a subspace. All our tests read activations at one layer.
-- That loss curvature drives the effect. Background is below.
+- That curvature causes the change in which half wins. Both appear together; we have not shown that one drives the other.
 - That the result holds for natural language, more domains or larger models.
 
 ## Next steps
 
-1. Rerun the two exploratory cells on new seeds.
-2. Add the remaining controls: a random orthogonal split instead of coordinate halves, and same-size control ablations.
-3. Measure curvature directly with Hessian-vector products on saved checkpoints, and compare it with the Fisher.
-4. Look for necessity: try stronger or longer noise, or make the subspaces narrower.
-5. If the effect holds, move to continued pretraining of SmolLM2-135M on synthetic biographies and arithmetic. The router and larger models come after that.
+1. Find selective necessity: a narrower subspace for a single domain, noise schedules that leave clean accuracy intact, or penalties on what the off half encodes rather than how sensitive it is.
+2. SmolLM2-135M continued pretraining on synthetic biographies and arithmetic ([script](smollm.py)). The first attempts showed that this setup needs fp32 training, a learning rate near 5e-5, and ordinary text replayed in each batch. Without those, training diverged or the model collapsed. Results are not in yet.
+3. Compare against post-hoc localization, such as curvature-based fact removal, on noise-trained and normally trained models.
 
 ## Why noise, and why curvature?
 
