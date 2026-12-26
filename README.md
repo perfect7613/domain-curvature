@@ -54,9 +54,28 @@ At 0.8 the lookup advantage was 40.25 points when we swapped only the last promp
 
 These results support a narrower conclusion than the original hypothesis. Training noise changed how the model resolved conflicting inputs. Neither task consistently needed its assigned half, and increasing the noise did not make both tasks more selective together.
 
+## Can each task get its own noise level?
+
+The sweep suggested lookup and addition respond to different noise strengths. So we set the multiplier separately for each task: one value on lookup prompts and another on addition prompts, each from 0.4, 0.8, 1.2 and 1.6. Every one of the 16 pairs was trained with both assignments on three fresh seeds (4, 5, 6), plus an equal-energy uniform control at the pair we named in advance, 0.8 for lookup and 1.6 for addition. That is 99 runs on one H100. The [plan](H2H3.md) was written and committed before the results came back.
+
+The table gives the donor answer advantage of the quieter half, in percentage points, averaged over both assignments and three seeds. A cell counts as joint specialization only when both tasks favour their assigned half in every seed and in both assignments.
+
+| Lookup / addition noise | 0.4 | 0.8 | 1.2 | 1.6 |
+|---|---|---|---|---|
+| 0.4 | +12.0 / +1.1 | -3.6 / +45.0 | -13.6 / +86.9 | -27.8 / +96.6 |
+| 0.8 | +56.8 / -32.7 | +42.2 / -5.1 | **+27.0 / +38.7** | **+18.3 / +92.7** |
+| 1.2 | +86.8 / -46.6 | +81.3 / -41.1 | +67.3 / -41.6 | **+43.5 / +80.6** |
+| 1.6 | +99.9 / -28.2 | +99.3 / -6.5 | +77.5 / -48.0 | +43.4 / -34.8 |
+
+![Donor advantage by task-specific noise](factorial/swaps.svg)
+
+Three cells, in bold, passed in all three seeds and both assignments. All three give addition more noise than lookup, with lookup at 0.8 or above. Everywhere else one task took over: it favoured its own half, and the other task followed the same physical half. At equal noise the lookup task usually won. At the prespecified pair the 95% intervals over seeds were [+15.6, +20.97] points for lookup and [+86.0, +99.3] for addition. The uniform control at that pair showed -4.0 and -8.3 points, so the assigned effect is not a side of the network that wins regardless. Clean lookup accuracy was 100% in every run, and held-out addition never averaged below 99.5%. Only the prespecified cell is a confirmatory test. The other two passing cells came from searching the grid and need new seeds.
+
+Two measurements still did not move. Replacing the assigned half with its mean changed accuracy by at most 0.07 points in either task, so neither half is necessary on its own. The predictive Fisher share shifted by about 50 points toward the addition half but by -0.7 points for lookup. Influence over conflicting inputs, Fisher sensitivity and necessity are three different properties here, and training noise reached them to different degrees. Full tables: [grid](factorial/README.md), [H2 and H3 contrasts](factorial/contrasts.md), [seed intervals](factorial/uncertainty.md).
+
 ## Why measure curvature?
 
-[Noise Stability Optimization](https://arxiv.org/abs/2306.08553) connects small perturbations to a penalty on loss curvature. [Goodfire's weight-space study](https://arxiv.org/abs/2510.24256) asks how curvature relates to memorization. Here we perturb activations and estimate how sensitive output probabilities are to each half using the predictive Fisher. The finite noise level and the Fisher measurements leave the causal role of Hessian curvature unresolved.
+[Noise Stability Optimization](https://arxiv.org/abs/2306.08553) connects small perturbations to a penalty on loss curvature. [Goodfire's weight-space study](https://arxiv.org/abs/2510.24256) asks how curvature relates to memorization. Here we perturb activations and estimate how sensitive output probabilities are to each half using the predictive Fisher. The second-order argument only says noise lowers curvature in the half it perturbs. It does not say the quiet half becomes high-curvature or stores anything. The predictive Fisher measures output sensitivity and is not the activation-loss Hessian in that argument. We have not checked the Hessian directly, with Hessian-vector products or finite perturbations, and model checkpoints were not kept, so that check needs retraining.
 
 These tasks test how the decoder uses information at one layer. The results do not locate facts in the weights or establish that the effect extends to natural language.
 

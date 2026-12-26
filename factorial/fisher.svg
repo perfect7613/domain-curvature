@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 550" role="img" aria-labelledby="title">
+<title id="title">How does predictive Fisher sensitivity differ between halves?</title>
+<rect width="960" height="550" rx="12" fill="#f8f8f4"/>
+<text x="30" y="42" font-size="24" font-family="Arial, sans-serif" text-anchor="start" fill="#182c38" font-weight="600">How does predictive Fisher sensitivity differ between halves?</text>
+<text x="30" y="71" font-size="15" font-family="Arial, sans-serif" text-anchor="start" fill="#182c38" font-weight="400">Rows set noise on lookup prompts. Columns set noise on addition prompts. Each cell averages three paired seeds.</text>
+<text x="90" y="117" font-size="21" font-family="Arial, sans-serif" text-anchor="start" fill="#182c38" font-weight="600">Lookup</text>
+<text x="133" y="153" font-size="16" font-family="Arial, sans-serif" text-anchor="middle" fill="#182c38" font-weight="400">0.4</text>
+<text x="75" y="205" font-size="16" font-family="Arial, sans-serif" text-anchor="end" fill="#182c38" font-weight="400">0.4</text>
+<text x="221" y="153" font-size="16" font-family="Arial, sans-serif" text-anchor="middle" fill="#182c38" font-weight="400">0.8</text>
+<text x="75" y="280" font-size="16" font-family="Arial, sans-serif" text-anchor="end" fill="#182c38" font-weight="400">0.8</text>
+<text x="309" y="153" font-size="16" font-family="Arial, sans-serif" text-anchor="middle" fill="#182c38" font-weight="400">1.2</text>
+<text x="75" y="355" font-size="16" font-family="Arial, sans-serif" text-anchor="end" fill="#182c38" font-weight="400">1.2</text>
+<text x="397" y="153" font-size="16" font-family="Arial, sans-serif" text-anchor="middle" fill="#182c38" font-weight="400">1.6</text>
+<text x="75" y="430" font-size="16" font-family="Arial, sans-serif" text-anchor="end" fill="#182c38" font-weight="400">1.6</text>
+<rect x="90" y="163" width="84" height="71" rx="4" fill="#dde3e4" />
+<text x="132" y="205" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+2.4</text>
+<rect x="178" y="163" width="84" height="71" rx="4" fill="#e7dfdd" />
+<text x="220" y="205" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">-2.8</text>
+<rect x="266" y="163" width="84" height="71" rx="4" fill="#dfcfcb" />
+<text x="308" y="205" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">-8.0</text>
+<rect x="354" y="163" width="84" height="71" rx="4" fill="#d8c1ba" />
+<text x="396" y="205" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">-14.0</text>
+<rect x="90" y="238" width="84" height="71" rx="4" fill="#a9c4c6" />
+<text x="132" y="280" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+17.0</text>
+<rect x="178" y="238" width="84" height="71" rx="4" fill="#bacecf" />
+<text x="220" y="280" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+11.5</text>
+<rect x="266" y="238" width="84" height="71" rx="4" fill="#cad8d9" />
+<text x="308" y="280" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+6.8</text>
+<rect x="354" y="238" width="84" height="71" rx="4" fill="#ebe9e8" stroke="#0c1f36" stroke-width="3"/>
+<text x="396" y="280" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">-0.7</text>
+<rect x="90" y="313" width="84" height="71" rx="4" fill="#7ca9ac" />
+<text x="132" y="355" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+34.7</text>
+<rect x="178" y="313" width="84" height="71" rx="4" fill="#85aeb1" />
+<text x="220" y="355" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+30.9</text>
+<rect x="266" y="313" width="84" height="71" rx="4" fill="#91b6b8" />
+<text x="308" y="355" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+25.9</text>
+<rect x="354" y="313" width="84" height="71" rx="4" fill="#abc5c7" />
+<text x="396" y="355" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+16.4</text>
+<rect x="90" y="388" width="84" height="71" rx="4" fill="#63999d" />
+<text x="132" y="430" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+46.5</text>
+<rect x="178" y="388" width="84" height="71" rx="4" fill="#6ea0a3" />
+<text x="220" y="430" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+41.4</text>
+<rect x="266" y="388" width="84" height="71" rx="4" fill="#9ebdbf" />
+<text x="308" y="430" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+21.1</text>
+<rect x="354" y="388" width="84" height="71" rx="4" fill="#bcd0d1" />
+<text x="396" y="430" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+10.6</text>
+<text x="555" y="117" font-size="21" font-family="Arial, sans-serif" text-anchor="start" fill="#182c38" font-weight="600">Held-out addition</text>
+<text x="598" y="153" font-size="16" font-family="Arial, sans-serif" text-anchor="middle" fill="#182c38" font-weight="400">0.4</text>
+<text x="540" y="205" font-size="16" font-family="Arial, sans-serif" text-anchor="end" fill="#182c38" font-weight="400">0.4</text>
+<text x="686" y="153" font-size="16" font-family="Arial, sans-serif" text-anchor="middle" fill="#182c38" font-weight="400">0.8</text>
+<text x="540" y="280" font-size="16" font-family="Arial, sans-serif" text-anchor="end" fill="#182c38" font-weight="400">0.8</text>
+<text x="774" y="153" font-size="16" font-family="Arial, sans-serif" text-anchor="middle" fill="#182c38" font-weight="400">1.2</text>
+<text x="540" y="355" font-size="16" font-family="Arial, sans-serif" text-anchor="end" fill="#182c38" font-weight="400">1.2</text>
+<text x="862" y="153" font-size="16" font-family="Arial, sans-serif" text-anchor="middle" fill="#182c38" font-weight="400">1.6</text>
+<text x="540" y="430" font-size="16" font-family="Arial, sans-serif" text-anchor="end" fill="#182c38" font-weight="400">1.6</text>
+<rect x="555" y="163" width="84" height="71" rx="4" fill="#e7e0de" />
+<text x="597" y="205" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">-2.7</text>
+<rect x="643" y="163" width="84" height="71" rx="4" fill="#c3d4d5" />
+<text x="685" y="205" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+8.7</text>
+<rect x="731" y="163" width="84" height="71" rx="4" fill="#99babc" />
+<text x="773" y="205" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+23.2</text>
+<rect x="819" y="163" width="84" height="71" rx="4" fill="#559195" />
+<text x="861" y="205" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="600">+53.1</text>
+<rect x="555" y="238" width="84" height="71" rx="4" fill="#dcc9c4" />
+<text x="597" y="280" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">-10.4</text>
+<rect x="643" y="238" width="84" height="71" rx="4" fill="#e1d4d0" />
+<text x="685" y="280" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">-6.3</text>
+<rect x="731" y="238" width="84" height="71" rx="4" fill="#bfd1d2" />
+<text x="773" y="280" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+10.0</text>
+<rect x="819" y="238" width="84" height="71" rx="4" fill="#5c9599" stroke="#0c1f36" stroke-width="3"/>
+<text x="861" y="280" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+49.8</text>
+<rect x="555" y="313" width="84" height="71" rx="4" fill="#cfaea5" />
+<text x="597" y="355" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">-22.8</text>
+<rect x="643" y="313" width="84" height="71" rx="4" fill="#d3b5ae" />
+<text x="685" y="355" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">-19.1</text>
+<rect x="731" y="313" width="84" height="71" rx="4" fill="#dbc6c1" />
+<text x="773" y="355" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">-11.6</text>
+<rect x="819" y="313" width="84" height="71" rx="4" fill="#81abae" />
+<text x="861" y="355" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">+32.9</text>
+<rect x="555" y="388" width="84" height="71" rx="4" fill="#d6bcb5" />
+<text x="597" y="430" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">-16.2</text>
+<rect x="643" y="388" width="84" height="71" rx="4" fill="#e4d9d6" />
+<text x="685" y="430" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">-4.7</text>
+<rect x="731" y="388" width="84" height="71" rx="4" fill="#d7beb8" />
+<text x="773" y="430" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">-15.0</text>
+<rect x="819" y="388" width="84" height="71" rx="4" fill="#e2d5d1" />
+<text x="861" y="430" font-size="18" font-family="Arial, sans-serif" text-anchor="middle" fill="#13242d" font-weight="600">-6.0</text>
+<text x="30" y="497" font-size="15" font-family="Arial, sans-serif" text-anchor="start" fill="#182c38" font-weight="400">Positive values favor the half that received less noise for that task. The outline marks the prespecified pair (0.8, 1.6).</text>
+<text x="30" y="525" font-size="14" font-family="Arial, sans-serif" text-anchor="start" fill="#48626b" font-weight="400">Units: percentage points. The two panels use the same color scale.</text>
+</svg>
