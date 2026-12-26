@@ -1,22 +1,34 @@
-# Can training noise decide which half of a transformer answers a question?
+# Can we choose where a language model learns each domain?
 
-For the pair (18, 28), the decoder has to answer 61 on a lookup prompt and 46 on an addition prompt. The first answer comes from a random table. The second follows a rule, addition modulo 97. Can we choose in advance which part of the model each task will need?
+**Research question.** Can we intentionally influence where a language model develops domain-specific knowledge and computational mechanisms by selectively injecting noise into different activation subspaces during pretraining?
 
-Across 39 training runs, replacing either half of the middle layer with its average left lookup accuracy essentially unchanged. When the halves came from different prompts, the noise used during training changed which answer the model chose. The size and direction of that effect depended on the task and the noise level.
+Interpretability work usually starts after training, searching a finished model for the parts that matter. This project asks whether we can decide that location before training begins. The tool is noise. During training, each domain sees a quiet subspace and a noisy one. The model can rely on the quiet subspace for that domain, because there its signal survives. If that pressure shapes how the network organizes itself, then the subspace a domain ends up using is something we chose, not something we have to discover.
 
-[Follow-up](sweep/) · [Pilot results](RESULTS.md) · [Design](DESIGN.md) · [Methods](METHODS.md) · [Raw records](results/) · [Synthetic corpus](https://huggingface.co/datasets/Perfect7613/domain-curvature)
+[Task-specific noise grid](factorial/) · [Noise sweep](sweep/) · [Pilot](RESULTS.md) · [Design](DESIGN.md) · [Methods](METHODS.md) · [Synthetic corpus](https://huggingface.co/datasets/Perfect7613/domain-curvature)
 
-## How we tested it in the pilot
+## What the question means in practice
 
-We trained 18 six-block decoders from scratch, with 20.56 million parameters each. A token at the start of each prompt tells the model which task to perform. We sampled lookup questions from 2,000 learned associations. For addition, we held out 941 ordered pairs. For 849 of those 941 pairs the model saw the same operands in reverse order. We corrected this in the follow-up.
+We study two domains that share one prompt format. **Knowledge** is a lookup table of 2,000 arbitrary facts: for the pair (18, 28) the answer is 61 because a random draw said so. **Computation** is a rule, addition modulo 97: for the same pair the answer is 46. A task token at the start of the prompt says which one to do. Arithmetic is always scored on operand pairs the model never saw, in either order, so it has to use the rule and can't have memorized the answers.
 
-After block 3, we split the 512 coordinates into halves A and B. We added Gaussian noise to all eight prompt positions. On lookup prompts, A received noise with a standard deviation of 0.080 times the token's root mean square activation. B received about 0.796. For addition we swapped those values. We also trained a second model with both assignments reversed, using the same initial weights and examples.
+"Where" means a subspace of the residual stream. After block 3 of a six-block decoder we split the 512 coordinates into halves A and B. "Intentionally" means we assign each domain a half before training and test whether the model follows the assignment. The decisive control is reversal: train a twin with the same initial weights, data and noise draws but the assignments swapped. If the model's organization follows our choice, it should swap too.
 
-Three seeds covered six conditions. Alongside the two assignments we tested ordinary training, uniform noise, random assignment per example and a supervised router. We turned off all noise and routing for evaluation. All conditions reached 100% lookup recall. Mean accuracy on held-out addition ranged from 99.85% to 99.96%.
+A model can "use" a subspace in more than one way, so we measure three properties separately:
 
-## What does each half contribute?
+1. **Influence.** Take two prompts from one domain with different answers and copy one half from the donor prompt into the other. How often does the answer follow the donor? This asks which half wins when the halves disagree.
+2. **Sensitivity.** What share of the predictive Fisher, a measure of how strongly output probabilities respond to small changes, falls in each half?
+3. **Necessity.** Replace one half with its average. Does accuracy drop?
 
-For the removal test we replaced one half with its average at each position. For the conflict test we took two prompts from the same task that the model answered correctly with different answers. We copied one half from the donor prompt into the other prompt and counted how often the model gave the donor's answer.
+All noise and routing are switched off at test time, so every measurement is of a normal dense model.
+
+## Short answer
+
+Partly yes. With the right noise strength for each domain, both domains came to rely on the halves we assigned, and reversing the assignment reversed it, in every seed. That is our evidence that location can be chosen in advance. The control is clean: uniform noise at the same total energy gave no assigned effect, and clean accuracy was unchanged.
+
+The effect so far is in **influence**, and only partly in sensitivity. Computation's Fisher share moved strongly toward its assigned half. Knowledge's did not. Neither half became **necessary**: removing either one left accuracy almost untouched, so the model keeps a redundant copy of what each domain needs. The model is also tiny and the domains are synthetic. Whether this extends to language model pretraining is the next question, not a result.
+
+## Experiment 1: the pilot
+
+We trained 18 decoders of 20.56 million parameters each from scratch, with six conditions and three seeds. On a domain's own prompts, its assigned half received noise with a standard deviation of 0.080 times the token's root mean square activation and the other half about 0.796. Controls were no noise, uniform noise with the same total energy, a random assignment per example and a supervised router. Every condition reached 100% lookup recall and at least 99.85% on held-out sums.
 
 | Intervention | A protected for lookup | B protected for lookup |
 |---|---:|---:|
@@ -28,17 +40,13 @@ For the removal test we replaced one half with its average at each position. For
 | Held-out sum donor answer after swapping A | 46.99% | 41.23% |
 | Held-out sum donor answer after swapping B | 42.87% | 50.54% |
 
-Our primary measure asks how much more accuracy drops when we remove the assigned half. Averaging across both tasks and reversing the assignments gave 0.000 percentage points at reported precision. The three pilot seed estimates were +0.056, -0.056 and 0.000. Accuracy was near its ceiling, so we could have missed changes in confidence.
+In the conflict test the quiet knowledge half won by 43.06 percentage points, in all three seeds, and it switched sides when we reversed the assignment. Computation did not follow: its assigned half lost by 6.71 points. Both domains tended to favour the same physical half within a model. Necessity didn't move: averaging over tasks and assignments, the extra damage from removing the assigned half was 0.000 points. The supervised router learned the intended assignment almost perfectly and reproduced the knowledge effect, but the task token makes routing trivial here.
 
-In the conflict test the quieter lookup half won by 43.06 percentage points on average. The effect appeared in all three seeds. For held-out addition, the half assigned to addition lost by 6.71 points. Both tasks tended to favor the same physical half within a model. That leaves open a simpler explanation for the lookup result. Training may have given one half more influence across tasks.
+The pilot's held-out sums had a leak: for 849 of 941 pairs, the model had seen the same operands in reverse order. Every later experiment uses a [split that keeps both orders together](grouped/audit.json).
 
-The supervised router gave the intended half over 99.99% mean probability on each task. Copying A produced the donor lookup answer 69.20% of the time, compared with 27.35% for B. For addition those rates were 40.88% and 47.20%. The task token makes routing easy, and we only tested one assignment with the router.
+## Experiment 2: one noise level for both domains
 
-## What changes when we increase the noise?
-
-We trained 21 more models on a [stricter split](grouped/audit.json). For example, we held out both 53 + 70 and 70 + 53. The two orders now stay together for every pair. Each seed included one model without noise and two opposite assignments at each of three noise strengths. The pilot used the middle setting, 0.8.
-
-The numbers below are differences in percentage points. For each task we subtracted the donor answer rate after swapping the noisier half from the rate after swapping the quieter half. We averaged over both assignments and three paired seeds.
+We trained 21 more models with a shared noise multiplier of 0.4, 0.8 or 1.6. Values are the influence advantage of the assigned half, in percentage points, averaged over both assignments and three paired seeds.
 
 | Noise multiplier | Lookup | Held-out addition |
 |---|---:|---:|
@@ -46,19 +54,13 @@ The numbers below are differences in percentage points. For each task we subtrac
 | 0.8 | +43.02 | -3.25 |
 | 1.6 | -7.55 | +26.10 |
 
-![Donor preference by task, position and noise strength](sweep/patches.svg)
+The two domains responded in opposite directions. Knowledge favoured its half most at moderate noise. Computation needed strong noise, and at that strength knowledge lost its effect. A single shared level could not make both domains selective at once. This motivated giving each domain its own level. Details, including partial and single-position swaps, are in the [sweep analysis](sweep/README.md).
 
-Our [planned comparison](SWEEP.md) was the change from 0.4 to 1.6. Lookup preference fell by 17.925 points and addition preference rose by 25.033. Each seed moved in those directions. The negative lookup average at 1.6 depended heavily on one seed. The three estimates were +4.39, 0.00 and -27.05 points. Mean clean accuracy on held-out addition fell from 99.795% to 99.31%, with one run at 97.66%.
+## Experiment 3: a noise level for each domain
 
-At 0.8 the lookup advantage was 40.25 points when we swapped only the last prompt position. Moving halfway toward the donor across every position gave just 0.02 points. At 75% substitution the lookup advantage reached 9.55 points. The [full analysis](sweep/README.md) also tracks how much probability the two answers gained or lost.
+We set the multiplier separately on knowledge prompts and computation prompts, each from 0.4, 0.8, 1.2 and 1.6. All 16 pairs were trained with both assignments on three fresh seeds, plus a uniform control at the pair we named in advance from Experiment 2: 0.8 for knowledge, 1.6 for computation. That is 99 runs on one H100. The [plan](H2H3.md) was committed before training started.
 
-These results support a narrower conclusion than the original hypothesis. Training noise changed how the model resolved conflicting inputs. Neither task consistently needed its assigned half, and increasing the noise did not make both tasks more selective together.
-
-## Can each task get its own noise level?
-
-The sweep suggested lookup and addition respond to different noise strengths. So we set the multiplier separately for each task: one value on lookup prompts and another on addition prompts, each from 0.4, 0.8, 1.2 and 1.6. Every one of the 16 pairs was trained with both assignments on three fresh seeds (4, 5, 6), plus an equal-energy uniform control at the pair we named in advance, 0.8 for lookup and 1.6 for addition. That is 99 runs on one H100. The [plan](H2H3.md) was written and committed before the results came back.
-
-The table gives the donor answer advantage of the quieter half, in percentage points, averaged over both assignments and three seeds. A cell counts as joint specialization only when both tasks favour their assigned half in every seed and in both assignments.
+Each cell gives knowledge / computation influence advantage in percentage points. Bold cells passed the strict test: both domains favoured their assigned half in every seed and in both assignments.
 
 | Lookup / addition noise | 0.4 | 0.8 | 1.2 | 1.6 |
 |---|---|---|---|---|
@@ -67,17 +69,42 @@ The table gives the donor answer advantage of the quieter half, in percentage po
 | 1.2 | +86.8 / -46.6 | +81.3 / -41.1 | +67.3 / -41.6 | **+43.5 / +80.6** |
 | 1.6 | +99.9 / -28.2 | +99.3 / -6.5 | +77.5 / -48.0 | +43.4 / -34.8 |
 
-![Donor advantage by task-specific noise](factorial/swaps.svg)
+![Influence advantage by domain-specific noise](factorial/swaps.svg)
 
-Three cells, in bold, passed in all three seeds and both assignments. All three give addition more noise than lookup, with lookup at 0.8 or above. Everywhere else one task took over: it favoured its own half, and the other task followed the same physical half. At equal noise the lookup task usually won. At the prespecified pair the 95% intervals over seeds were [+15.6, +20.97] points for lookup and [+86.0, +99.3] for addition. The uniform control at that pair showed -4.0 and -8.3 points, so the assigned effect is not a side of the network that wins regardless. Clean lookup accuracy was 100% in every run, and held-out addition never averaged below 99.5%. Only the prespecified cell is a confirmatory test. The other two passing cells came from searching the grid and need new seeds.
+**The prespecified pair passed.** Knowledge scored +18.3 points (95% interval over seeds +15.6 to +21.0) and computation +92.7 (+86.0 to +99.3). The uniform control at the same setting gave -4.0 and -8.3, so the effect comes from the assignment, not from one half of the network being stronger. Clean lookup accuracy was 100% in every run, and held-out addition never averaged below 99.5%.
 
-Two measurements still did not move. Replacing the assigned half with its mean changed accuracy by at most 0.07 points in either task, so neither half is necessary on its own. The predictive Fisher share shifted by about 50 points toward the addition half but by -0.7 points for lookup. Influence over conflicting inputs, Fisher sensitivity and necessity are three different properties here, and training noise reached them to different degrees. Full tables: [grid](factorial/README.md), [H2 and H3 contrasts](factorial/contrasts.md), [seed intervals](factorial/uncertainty.md).
+**The grid shows a rule.** All three passing cells give computation more noise than knowledge, with knowledge at 0.8 or above. Everywhere else one domain took over: it claimed its own half and pulled the other domain onto the same half. At equal noise knowledge usually won. Only the prespecified cell is confirmatory. The other two passing cells, (0.8, 1.2) and (1.2, 1.6), came from searching the grid and need new seeds.
 
-## Why measure curvature?
+**Sensitivity and necessity.** At the prespecified pair, computation's Fisher share moved about 50 points toward its assigned half. Knowledge's moved -0.7 points. Removing the assigned half changed accuracy by at most 0.07 points in either domain. Full tables: [grid](factorial/README.md), [contrasts](factorial/contrasts.md), [seed intervals](factorial/uncertainty.md).
 
-[Noise Stability Optimization](https://arxiv.org/abs/2306.08553) connects small perturbations to a penalty on loss curvature. [Goodfire's weight-space study](https://arxiv.org/abs/2510.24256) asks how curvature relates to memorization. Here we perturb activations and estimate how sensitive output probabilities are to each half using the predictive Fisher. The second-order argument only says noise lowers curvature in the half it perturbs. It does not say the quiet half becomes high-curvature or stores anything. The predictive Fisher measures output sensitivity and is not the activation-loss Hessian in that argument. We have not checked the Hessian directly, with Hessian-vector products or finite perturbations, and model checkpoints were not kept, so that check needs retraining.
+## What this does and does not show
 
-These tasks test how the decoder uses information at one layer. The results do not locate facts in the weights or establish that the effect extends to natural language.
+Shown, in a 20M-parameter synthetic decoder:
+
+- Assigning domains to subspaces through noise changes which subspace each domain relies on under conflict, and reversing the assignment reverses it.
+- Knowledge and computation need different noise strengths to specialize. Computation needs more.
+- The effect is not generic damage or a side bias: clean accuracy is unchanged and the equal-energy uniform control shows no assigned effect.
+
+Not shown:
+
+- That the assigned subspace is necessary. Each domain can still be served by the other half.
+- That knowledge is stored in the weights associated with a subspace. All our tests read activations at one layer.
+- That loss curvature drives the effect. Background is below.
+- That the result holds for natural language, more domains or larger models.
+
+## Next steps
+
+1. Rerun the two exploratory cells on new seeds.
+2. Add the remaining controls: a random orthogonal split instead of coordinate halves, and same-size control ablations.
+3. Measure curvature directly with Hessian-vector products on saved checkpoints, and compare it with the Fisher.
+4. Look for necessity: try stronger or longer noise, or make the subspaces narrower.
+5. If the effect holds, move to continued pretraining of SmolLM2-135M on synthetic biographies and arithmetic. The router and larger models come after that.
+
+## Why noise, and why curvature?
+
+Small zero-mean noise with covariance Σ adds, to second order, half of trace(HΣ) to the loss, where H is the activation-loss Hessian. [Noise Stability Optimization](https://arxiv.org/abs/2306.08553) uses this to penalize curvature in weight space. Here the penalty differs by subspace and by domain: each domain pays for curvature mainly in the half it is not assigned. [Goodfire's weight-space study](https://arxiv.org/abs/2510.24256) motivates linking curvature to how knowledge and computation are organized.
+
+The argument has limits. It only says noise lowers curvature in the half it perturbs. It does not say the quiet half becomes high-curvature or stores anything, and our noise is not small enough to guarantee the approximation holds. The predictive Fisher we report measures output sensitivity and is not the Hessian in this argument. We have not checked the Hessian directly. Checkpoints were not kept, so that check needs retraining.
 
 ## Reproduce
 
@@ -109,6 +136,16 @@ To retrain the sweep, use a fresh working directory so the archived results stay
 scratch=$(mktemp -d)
 cp data.py train.py grouped.py sweep.py "$scratch/"
 (cd "$scratch" && python3 sweep.py)
+```
+
+For the task-specific noise grid, regenerate the tables, intervals and maps from the archived records with the commands below. `factorial.py` retrains all 99 runs on one visible H100 in about 17 minutes. Run it in a fresh directory too.
+
+```sh
+shasum -a 256 -c factorial/sha256.txt
+python3 summarize_grid.py
+python3 contrasts.py
+python3 uncertainty.py
+python3 grid_plot.py
 ```
 
 We retained metrics and training curves only. Code and documentation were developed with AI assistance.
