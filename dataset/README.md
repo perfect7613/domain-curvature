@@ -9,6 +9,14 @@ configs:
   data_files:
   - split: all_examples
     path: examples.jsonl
+- config_name: grouped
+  data_files:
+  - split: lookup
+    path: grouped/lookup.jsonl
+  - split: sum_train
+    path: grouped/sum_train.jsonl
+  - split: sum_test
+    path: grouped/sum_test.jsonl
 ---
 # Domain curvature task pairs
 
@@ -19,3 +27,9 @@ Deterministic synthetic benchmark for studying activation noise in a causal deco
 * sum_test contains the remaining 941 ordered pairs for arithmetic generalization. A reversed pair may be in training.
 
 Each eight-token prompt consists of relation (97 for lookup, 98 for addition), 99, two decimal digits of a, 100, two decimal digits of b, 101. The answer is a single vocabulary ID. Draw training batches with equal representation of lookup and sum_train. Never train on sum_test. This is a controlled next-token task with an explicit domain marker. It cannot establish specialization on natural language.
+
+## Grouped split for the follow-up
+
+In the original split, 849 of 941 test pairs have their reverse in training. For the grouped configuration, grouped.py draws 470 unordered off-diagonal pairs and one diagonal with seed 3407. It puts both orders of each selected pair in sum_test. The other addition rows form sum_train. The 2,000 lookup keys and answers stay fixed. A lookup and an addition can share operands, but they have different relation tokens.
+
+Read the grouped configuration separately from the default pilot. The generator checks prompt uniqueness within each split, exact addition labels, vocabulary bounds, full pair coverage and disjoint unordered arithmetic keys. See grouped/audit.json for row counts and SHA-256 checksums. The experiment samples 896 of the 941 test rows per seed. Opposite orders are correlated. Treat the training seed as the replication unit.
