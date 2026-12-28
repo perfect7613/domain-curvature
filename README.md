@@ -119,17 +119,21 @@ Not shown:
 - That curvature causes the change in which half wins. Both appear together; we have not shown that one drives the other.
 - That the result holds for natural language, more domains or larger models.
 
+## Follow-up experiments
+
+See [assignment switches, post-hoc localization and the balanced SmolLM2 pilot](followup/README.md).
+
 ## Next steps
 
 1. Find selective necessity: a narrower subspace for a single domain, noise schedules that leave clean accuracy intact, or penalties on what the off half encodes rather than how sensitive it is.
-2. SmolLM2-135M continued pretraining on synthetic biographies and arithmetic ([script](smollm.py), [records](smollm/)). A first attempt with 13 arms was negative, and we stopped it before the last arm. With noise of 0.3–0.8 of each coordinate's spread at layer 15, held-out addition fell from 98% (no noise) to 16–42%, and neither domain followed its assigned half. Half B won the arithmetic swaps whichever half was assigned (paired effects −6.5 to −20.1 points). In the base model, half B already carried about 30 times half A's curvature on knowledge prompts, likely from the model's few very large outlier coordinates. The next attempt should split the hidden state in a random rotated basis and use much weaker noise. That attempt also needs fp32 training, a learning rate near 5e-5, and ordinary text replayed in each batch; without those, training diverged or the model collapsed.
+2. SmolLM2-135M continued pretraining on synthetic biographies and arithmetic ([script](smollm.py), [records](smollm/)). A first attempt with 13 arms was negative, and we stopped it before the last arm. With noise of 0.3–0.8 of each coordinate's spread at layer 15, held-out addition fell from 98% (no noise) to 16–42%, and neither domain followed its assigned half. Half A won three of four original-assignment arithmetic comparisons. Reversal did not reliably switch preference in the predicted direction. The spread-weighted base Hessian estimate for biographies was about 29 times larger in B. Coordinate 507 accounts for 99.83% of B’s summed calibration variance. With the original gain settings the expected noise energy differs by a factor of 50.23 between assignments within a domain. The next attempt should split the hidden state in a random rotated basis and use much weaker noise. That attempt also needs fp32 training, a learning rate near 5e-5, and ordinary text replayed in each batch; without those, training diverged or the model collapsed.
 3. Compare against post-hoc localization, such as curvature-based fact removal, on noise-trained and normally trained models.
 
 ## Why noise, and why curvature?
 
 Small zero-mean noise with covariance Σ adds, to second order, half of trace(HΣ) to the loss, where H is the activation-loss Hessian. [Noise Stability Optimization](https://arxiv.org/abs/2306.08553) uses this to penalize curvature in weight space. Here the penalty differs by subspace and by domain: each domain pays for curvature mainly in the half it is not assigned. [Goodfire's weight-space study](https://arxiv.org/abs/2510.24256) motivates linking curvature to how knowledge and computation are organized.
 
-The argument has limits. It only says noise lowers curvature in the half it perturbs. It does not say the quiet half becomes high-curvature or stores anything, and our noise is not small enough to guarantee the approximation holds. The predictive Fisher we report measures output sensitivity and is not the Hessian in this argument. We have not checked the Hessian directly. Checkpoints were not kept, so that check needs retraining.
+The argument has limits. It only says noise lowers curvature in the half it perturbs. It does not say the quiet half becomes high-curvature or stores anything, and our noise is not small enough to guarantee the approximation holds. The predictive Fisher we report measures output sensitivity and is not the Hessian in this argument. Stage 2 estimated the activation Hessian with Hessian-vector products and checked the small-noise approximation against measured loss changes.
 
 ## Reproduce
 
