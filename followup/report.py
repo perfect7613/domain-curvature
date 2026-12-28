@@ -16,12 +16,12 @@ def write(name,header,rows):
         w.writerows(rows)
 
 def mean(x):
-    return round(st.mean(x),6) if x else None
+    return float(format(st.mean(x),".8g")) if x else None
 
 def ci(x):
     if len(x)!=5: return [None,None]
     d=2.77645*st.stdev(x)/5**.5
-    return [round(st.mean(x)-d,5),round(st.mean(x)+d,5)]
+    return [float(format(st.mean(x)-d,".8g")),float(format(st.mean(x)+d,".8g"))]
 
 def contrast(r,k):
     if k=='swap':
