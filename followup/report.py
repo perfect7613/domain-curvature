@@ -54,3 +54,18 @@ def localization():
                     diff=[x-y for x,y in zip(a,b)]
                     yield [arm,method,k,name,len(a),mean(a),mean(b),mean(diff),*ci(diff)]
 write('localization.csv',['arm','method','rank','metric','n','facts','arithmetic','difference','low','high'],localization())
+
+def paired():
+    for a,b in [('oracle','reverse'),('flip','back'),('oracle','uniform'),('mixed','oracle'),('direct','plain')]:
+        for step in ('500','750','1000'):
+            for task in ('lookup','sum_test'):
+                for key in ('swap','removal','trace','accuracy'):
+                    diffs=[]
+                    for seed in sorted(arms.get(a,{}).keys() & arms.get(b,{}).keys()):
+                        x,y=[contrast(arms[mode][seed]['history'][step][task],key) for mode in (a,b)]
+                        if x is None or y is None: continue
+                        scale=(1 if task=='lookup' else -1) if key!='accuracy' else 1
+                        if b in ('reverse','back') and key!='accuracy':scale*=.5
+                        diffs.append(scale*(x-y))
+                    if diffs:yield [a,b,step,task,key,len(diffs),mean(diffs),*ci(diffs),sum(v>0 for v in diffs)]
+write('paired.csv',['arm','comparison','step','task','metric','n','mean','low','high','positive'],paired())
