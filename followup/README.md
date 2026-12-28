@@ -33,3 +33,18 @@ Run `python balanced.py` for the single-seed SmolLM2 pilot. It uses a fixed rand
 Run `python followup/report.py` for the tables. An A minus B swap score compares donor acceptance rates on conflicting prompts. Removal compares accuracy damage. A positive score favors A throughout, even after reversal. Trace uses absolute RMS-weighted Hessian differences. Intervals use five seeds and a two-sided 95% t interval. Blank entries indicate insufficient seeds or no valid donor pairs.
 
 In paired.csv, the original/reverse and flip/back contrasts use half the between-arm difference, with positive signs for the original A-facts/B-arithmetic mapping. The flip/back contrast follows the initial mapping throughout. A negative score at step 1000 would favor the new assignment. Other rows use the full difference oriented to A-facts/B-arithmetic. Accuracy is always the unscaled difference in percentage points. The learning rate decays throughout the second half. This schedule tests reassignment under decreasing learning rates. Early swap scores condition on both answers being correct, so check pair counts in the JSON before interpreting them.
+
+## SmolLM2-135M pilot results
+
+One seed per arm, 3,000 updates each. Every arm achieved 100% exact match on the seen biography template. The selected multiplier was 0.10 for biographies and 0.1333 for addition.
+
+| Arm | New biography wording | Held-out addition | General text loss | Biography swap A−B | Addition swap A−B |
+|---|---:|---:|---:|---:|---:|
+| Plain | 70.4% | 97.7% | 3.2594 | 0.00 | +0.55 |
+| Uniform | 74.8% | 97.8% | 3.2591 | +0.64 | −3.23 |
+| Original | 75.2% | 97.4% | 3.2608 | +0.63 | −2.72 |
+| Reversed | 73.6% | 97.7% | 3.2596 | 0.00 | +0.54 |
+
+The balanced setup preserved clean performance. Uniform noise produced similar results. The assignment-aligned paired swap advantages were 0.31 points on new biography wording and 1.63 points on addition. The arithmetic difference is only six net donor matches across two sets of 184 eligible pairs. These first-token probes condition on correct answers, so eligible examples may differ across arms. One seed cannot establish replication. We changed both noise scale and basis relative to the earlier attempt, which prevents isolating the source of recovery.
+
+The pilot used one H100 shared with the toy runs. The final uniform JSON was reserialized during retrieval. All entries report metrics, without model weights.
