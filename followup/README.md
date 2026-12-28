@@ -1,6 +1,30 @@
 # Does changing the quiet half change what the model needs?
 
-Run `python followup.py` from the repository root on one H100. Seeds 31–35 share initialization, batches and noise draws across arms. We measure at steps 100, 250, 500, 750 and 1000. The flip and back arms switch from original to reversed and vice versa after step 500. Plain and uniform are controls. Direct and mixed add a finite-difference penalty every fourth step in the second half of plain and original training. The two targets are 0.5 and 1.5 times each domain's mean half-trace from the paired plain model at step 500. We estimate RMS-weighted curvature using eight Hutchinson probes for evaluation. Checkpoint metrics are saved, weights are transient.
+## Results from 40 toy models
+
+The first assignment still predicted which half would win swaps after we switched the noise halfway through training. Each row shows a paired advantage for the **initial** assignment in percentage points, with 95% intervals across five seeds. A negative number after switching would indicate reversal.
+
+| Training schedule | Fact swaps | Arithmetic swaps |
+|---|---:|---:|
+| Fixed, step 1000 | 16.8 [14.3, 19.4] | 93.1 [91.0, 95.1] |
+| Switch, just before change at 500 | 8.3 [4.4, 12.1] | 83.8 [79.5, 88.1] |
+| Switch, step 1000 | 13.7 [9.2, 18.3] | 70.2 [61.5, 78.8] |
+
+The fixed arms had removal effects of 0.08 points for facts and 0.02 for arithmetic. Both intervals include zero. All five switch pairs favored the initial assignment on both tasks. The late switch attenuated arithmetic preference relative to keeping the original schedule. A learning rate restart might give a different result.
+
+### Does the intervention help localize facts?
+
+Removing the entire assigned fact half in the original arm cost zero accuracy on either task in a separate evaluation. At rank 64, fact PCA cost 12.54 points on facts and 5.31 on arithmetic. Uniform training gave similar damage (11.95 and 5.31). Ordinary training gave 5.66 and 1.25. These exploratory comparisons give no clear advantage for domain conditioning over uniform noise. Larger projections can damage both tasks substantially. See [all ranks](localization.csv). The sampled predictive Fisher and gradient baselines can coincide when the model almost always samples the true label.
+
+### Did the curvature penalty work?
+
+The floor in the target rule applied to every seed and domain. The resulting 0.05 and 0.15 targets were far above the final measured traces in the direct arm. Adding the penalty to structured noise changed swap preference by +0.52 points for facts and +0.04 for arithmetic. Both intervals include zero and neither removal contrast improved. This particular penalty failed to realize the intended curvature separation. Whether successfully reaching mixed targets would improve localization remains open.
+
+[Paired contrasts](paired.csv) · [Training dynamics](dynamics.csv) · [Raw measurements](raw/)
+
+## Reproduction
+
+Run `python followup.py` from the repository root on one H100. Seeds 31–35 share initialization, batches and noise draws across arms. We measure at steps 100, 250, 500, 750 and 1000. The flip and back arms switch from original to reversed and vice versa after step 500. Plain and uniform are controls. Direct and mixed add a finite-difference penalty every fourth step in the second half of plain and original training. The two targets are 0.5 and 1.5 times the larger of 0.1 and each domain's mean half-trace from the paired plain model at step 500. We estimate RMS-weighted curvature using eight Hutchinson probes for evaluation. Checkpoint metrics are saved, weights are transient.
 
 For localization, fit directions on 256 lookup examples and test on 512 other memorized pairs and 512 held-out sums. Replace each selected projection with the domain and position mean from a separate calibration sample. Each entry records [loss, accuracy]. Assigned uses random nested directions inside the final quiet half (A by convention for plain and uniform). Gradient, sampled predictive Fisher, Hessian-vector product covariance, PCA and ridge directions all use the same calibration budget. Ridge stops at rank 64. A useful factual intervention should increase fact loss with little arithmetic damage. Report both costs. All interventions are on activations.
 
